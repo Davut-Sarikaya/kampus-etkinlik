@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import authRoutes from "./routes/auth-routes.js";
 import eventRoutes from "./routes/event-routes.js";
 
 const app = express();
@@ -15,7 +16,8 @@ app.get("/health", (req, res) => {
   });
 });
 
-// 2. Etkinlik Rotaları
+// 2. Kimlik ve Etkinlik Rotaları
+app.use("/auth", authRoutes);
 app.use("/events", eventRoutes);
 
 // 3. 404 ve Genel Hata Yakalayıcı
